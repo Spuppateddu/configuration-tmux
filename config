@@ -20,6 +20,11 @@ set -as terminal-features ',rxvt-unicode-256color:clipboard'
 # detach — killing the blink for good. Keep only the show-cursor half.
 set -sa terminal-overrides ',alacritty*:cnorm=\E[?25h'
 
+# Claude Code drops to 256 colours inside tmux unless this is set, so an exact
+# #rrggbb (the selection in i3's focused colour) came out as its nearest 256
+# one. tmux turns RGB back into 256 colours itself for a terminal without it.
+set-environment -g CLAUDE_CODE_TMUX_TRUECOLOR 1
+
 set -g mouse on
 
 set-option -g history-limit 5000
